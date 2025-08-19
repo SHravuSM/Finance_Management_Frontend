@@ -1,0 +1,1098 @@
+{
+    "total_files": 2,
+    "successful": 2,
+    "failed": 0,
+    "document_types_found": [
+        "tax_invoice"
+    ],
+    "segregated_results": {
+        "tax_invoice": [
+            {
+                "filename": "INV_25-26_144_ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED.pdf",
+                "file_size": 100308,
+                "success": true,
+                "document_type": "tax_invoice",
+                "extracted_data": {
+                    "document_info": {
+                        "document_type": "Tax Invoice",
+                        "invoice_number": "INV/25-26/144",
+                        "invoice_date": "2025-06-30",
+                        "due_date": "2025-07-30",
+                        "place_of_supply": "29-KARNATAKA",
+                        "currency": "INR",
+                        "pages": 1
+                    },
+                    "seller": {
+                        "name": "BOTAAT Engineers Pvt Ltd",
+                        "gstin": "29AALCB0690B1ZS",
+                        "address": {
+                            "street": "#57, 1st and 2nd floor, Pete Chennappa Industrial Area, Kamakshipalya, Magadi Road",
+                            "city": "Bangalore",
+                            "state": "KARNATAKA",
+                            "postal_code": "560079",
+                            "country": "India"
+                        },
+                        "contact": {
+                            "phone": "+91 9916088060",
+                            "email": "harish.achar@botaat.in",
+                            "website": ""
+                        },
+                        "bank_details": {
+                            "bank_name": "HDFC BANK LTD",
+                            "account_number": "50200073513608",
+                            "ifsc": "HDFC0000523",
+                            "branch": "8/24, Richmond Road, Salco Center, Bangalore – 560025. Branch Code: 0523",
+                            "account_holder_name": ""
+                        }
+                    },
+                    "buyer": {
+                        "name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                        "gstin": "29ABBCA6681J1Z9",
+                        "billing_address": {
+                            "street": "NO.6, 3RD FLOOR, VIDYANAGAR, KOTARI HOLDINGS, Hubballi",
+                            "city": "Dharwad",
+                            "state": "KARNATAKA",
+                            "postal_code": "580021",
+                            "country": "India"
+                        },
+                        "shipping_address": {
+                            "street": "6, Kothari Holdings, Shirur Park Main Road, Opp Sukruti Collage, Vidyanagar Hubli- Hubli",
+                            "city": "Dharwad",
+                            "state": "KARNATAKA",
+                            "postal_code": "580021",
+                            "country": "India"
+                        }
+                    },
+                    "consignee": {
+                        "name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                        "gstin": "29ABBCA6681J1Z9",
+                        "address": {
+                            "street": "6, Kothari Holdings, Shirur Park Main Road, Opp Sukruti Collage, Vidyanagar Hubli- Hubli",
+                            "city": "Dharwad",
+                            "state": "KARNATAKA",
+                            "postal_code": "580021",
+                            "country": "India"
+                        }
+                    },
+                    "order_details": {
+                        "reference_number": "ATS/25-26/PO/10",
+                        "po_number": "",
+                        "delivery_note": "",
+                        "dispatch_doc_no": "",
+                        "dispatched_through": "",
+                        "destination": "",
+                        "terms_of_delivery": "",
+                        "mode_terms_of_payment": ""
+                    },
+                    "line_items": [
+                        {
+                            "sl_no": 1,
+                            "description": "Camera_Front_Part_06May2025",
+                            "hsn_sac": "39269099",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 390,
+                            "amount": 390,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 2,
+                            "description": "Camera_Rear_part_06May2025",
+                            "hsn_sac": "39269099",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 104,
+                            "amount": 104,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 3,
+                            "description": "Robot_Main_Body_Front_Part_06May2025",
+                            "hsn_sac": "39269099",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 59800,
+                            "amount": 59800,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 4,
+                            "description": "Robot_Main_Body_Rear_Part_06May2025",
+                            "hsn_sac": "39269099",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 55380,
+                            "amount": 55380,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 5,
+                            "description": "Speaker_Mounting_Part_06May2025_qty-2",
+                            "hsn_sac": "39269099",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 416,
+                            "amount": 416,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        }
+                    ],
+                    "charges": {
+                        "shipping_charges": 800,
+                        "delivery_charges": 0,
+                        "packing_charges": 0,
+                        "insurance_charges": 0,
+                        "other_charges": 0
+                    },
+                    "totals": {
+                        "subtotal": 116090,
+                        "taxable_amount": 116890,
+                        "cgst_amount": 10520.1,
+                        "sgst_amount": 10520.1,
+                        "igst_amount": 0,
+                        "cess_amount": 0,
+                        "total_tax": 21040.2,
+                        "round_off": 0,
+                        "grand_total": 137930.2,
+                        "total_quantity": 5,
+                        "amount_in_words": "INR One Lakh, Thirty-Seven Thousand, Nine Hundred And Thirty Rupees And Twenty Paise Only"
+                    },
+                    "tax_breakup": [
+                        {
+                            "hsn_sac": "39269099",
+                            "taxable_value": 116090,
+                            "cgst_rate": 9,
+                            "cgst_amount": 10448.1,
+                            "sgst_rate": 9,
+                            "sgst_amount": 10448.1,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "9968",
+                            "taxable_value": 800,
+                            "cgst_rate": 9,
+                            "cgst_amount": 72,
+                            "sgst_rate": 9,
+                            "sgst_amount": 72,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        }
+                    ],
+                    "payment": {
+                        "amount_paid": 137930.2,
+                        "payment_mode": "Net Banking",
+                        "payment_date": "2025-07-04",
+                        "payment_status": "Paid",
+                        "balance_due": 0
+                    },
+                    "notes": [
+                        "This is a digitally signed document.",
+                        "E & O.E"
+                    ],
+                    "signature": {
+                        "for_company": "BOTAAT Engineers Pvt Ltd",
+                        "authorised_signatory": true,
+                        "digital_signature": true
+                    }
+                },
+                "extracted_text_length": 2040,
+                "pages_processed": 1,
+                "usage": {
+                    "prompt_tokens": 919,
+                    "completion_tokens": 1147,
+                    "total_tokens": 2066,
+                    "search_context_size": "low",
+                    "cost": {
+                        "input_tokens_cost": 0.002757,
+                        "output_tokens_cost": 0.017205,
+                        "request_cost": 0.006,
+                        "total_cost": 0.025962
+                    }
+                },
+                "model": "sonar-pro"
+            },
+            {
+                "filename": "Sales_ATS_25-26_IN_013.pdf",
+                "file_size": 44870,
+                "success": true,
+                "document_type": "tax_invoice",
+                "extracted_data": {
+                    "document_info": {
+                        "document_type": "Tax Invoice",
+                        "invoice_number": "ATS/25-26/IN/013",
+                        "invoice_date": "2025-07-24",
+                        "due_date": "",
+                        "place_of_supply": "Karnataka",
+                        "currency": "INR",
+                        "pages": 1
+                    },
+                    "seller": {
+                        "name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                        "gstin": "29ABBCA6681J1Z9",
+                        "address": {
+                            "street": "#3rd Floor No 6, Kothari Holdings, Shirur Park, Main Road Opp Sukruti Collage, Vidyanagar",
+                            "city": "Hubli",
+                            "state": "Karnataka",
+                            "postal_code": "580021",
+                            "country": "India"
+                        },
+                        "contact": {
+                            "phone": "7337820923",
+                            "email": "info@abhyudyayatech.com",
+                            "website": ""
+                        },
+                        "bank_details": {
+                            "bank_name": "HDFC Bank",
+                            "account_number": "50200105489112",
+                            "ifsc": "HDFC0006090",
+                            "branch": "Vidyanagar",
+                            "account_holder_name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED"
+                        }
+                    },
+                    "buyer": {
+                        "name": "Accura Tequipment, Bangalore",
+                        "gstin": "29AAZFA9039Q1Z5",
+                        "billing_address": {
+                            "street": "#28/2, 2nd Floor, 2nd Main, SBM Colony, Anand Nagar",
+                            "city": "Bangalore",
+                            "state": "Karnataka",
+                            "postal_code": "",
+                            "country": "India"
+                        },
+                        "shipping_address": {
+                            "street": "#28/2, 2nd Floor, 2nd Main, SBM Colony, Anand Nagar",
+                            "city": "Bangalore",
+                            "state": "Karnataka",
+                            "postal_code": "",
+                            "country": "India"
+                        }
+                    },
+                    "consignee": {
+                        "name": "KLE Dr. M. S. Sheshagiri College of Engineering & Technology",
+                        "gstin": "29AACAK9702A1ZV",
+                        "address": {
+                            "street": "Udyambag",
+                            "city": "Belagavi",
+                            "state": "Karnataka",
+                            "postal_code": "590008",
+                            "country": "India"
+                        }
+                    },
+                    "order_details": {
+                        "reference_number": "",
+                        "po_number": "",
+                        "delivery_note": "",
+                        "dispatch_doc_no": "",
+                        "dispatched_through": "",
+                        "destination": "",
+                        "terms_of_delivery": "",
+                        "mode_terms_of_payment": ""
+                    },
+                    "line_items": [
+                        {
+                            "sl_no": 1,
+                            "description": "FPGA Board",
+                            "hsn_sac": "85423100",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 19000,
+                            "amount": 19000,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 2,
+                            "description": "ARM Board",
+                            "hsn_sac": "90330000",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 5000,
+                            "amount": 5000,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 3,
+                            "description": "Linux Board",
+                            "hsn_sac": "84715000",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 10960,
+                            "amount": 10960,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 4,
+                            "description": "Arduino Board",
+                            "hsn_sac": "85389000",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 410,
+                            "amount": 410,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 5,
+                            "description": "ESP Board",
+                            "hsn_sac": "85371000",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 460,
+                            "amount": 460,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 6,
+                            "description": "STM Board",
+                            "hsn_sac": "85423100",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 2000,
+                            "amount": 2000,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 7,
+                            "description": "Al Board",
+                            "hsn_sac": "76061110",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 55560,
+                            "amount": 55560,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 8,
+                            "description": "Raspberry Pi Board",
+                            "hsn_sac": "84715000",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 6652,
+                            "amount": 6652,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 9,
+                            "description": "Sensor Module with GPU unit",
+                            "hsn_sac": "85437099",
+                            "quantity": 1,
+                            "unit": "Nos",
+                            "rate_per_item": 65300,
+                            "amount": 65300,
+                            "tax_rate_percent": 18,
+                            "additional_details": []
+                        },
+                        {
+                            "sl_no": 10,
+                            "description": "Electrical and electronics spare parts",
+                            "hsn_sac": "90318000",
+                            "quantity": 5,
+                            "unit": "Nos",
+                            "rate_per_item": 3680,
+                            "amount": 18400,
+                            "tax_rate_percent": 18,
+                            "additional_details": [
+                                "Sensor Kit",
+                                "Bluetooth Low Energy Module HM-10 BLE4.0",
+                                "NRF 2.4Ghz Module",
+                                "GSM 2G/GPRS Module",
+                                "NFC Reader and Modules",
+                                "RFID Reader and Modules",
+                                "Breadboards",
+                                "GPS Module"
+                            ]
+                        }
+                    ],
+                    "charges": {
+                        "shipping_charges": 0,
+                        "delivery_charges": 0,
+                        "packing_charges": 0,
+                        "insurance_charges": 0,
+                        "other_charges": 0
+                    },
+                    "totals": {
+                        "subtotal": 183742,
+                        "taxable_amount": 183742,
+                        "cgst_amount": 16536.78,
+                        "sgst_amount": 16536.78,
+                        "igst_amount": 0,
+                        "cess_amount": 0,
+                        "total_tax": 33073.56,
+                        "round_off": 0.44,
+                        "grand_total": 216816,
+                        "total_quantity": 14,
+                        "amount_in_words": "INR Two Lakh Sixteen Thousand Eight Hundred Sixteen Only"
+                    },
+                    "tax_breakup": [
+                        {
+                            "hsn_sac": "85423100",
+                            "taxable_value": 21000,
+                            "cgst_rate": 9,
+                            "cgst_amount": 1890,
+                            "sgst_rate": 9,
+                            "sgst_amount": 1890,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "90330000",
+                            "taxable_value": 5000,
+                            "cgst_rate": 9,
+                            "cgst_amount": 450,
+                            "sgst_rate": 9,
+                            "sgst_amount": 450,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "84715000",
+                            "taxable_value": 17612,
+                            "cgst_rate": 9,
+                            "cgst_amount": 1585.08,
+                            "sgst_rate": 9,
+                            "sgst_amount": 1585.08,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "85389000",
+                            "taxable_value": 410,
+                            "cgst_rate": 9,
+                            "cgst_amount": 36.9,
+                            "sgst_rate": 9,
+                            "sgst_amount": 36.9,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "85371000",
+                            "taxable_value": 460,
+                            "cgst_rate": 9,
+                            "cgst_amount": 41.4,
+                            "sgst_rate": 9,
+                            "sgst_amount": 41.4,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "76061110",
+                            "taxable_value": 55560,
+                            "cgst_rate": 9,
+                            "cgst_amount": 5000.4,
+                            "sgst_rate": 9,
+                            "sgst_amount": 5000.4,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "85437099",
+                            "taxable_value": 65300,
+                            "cgst_rate": 9,
+                            "cgst_amount": 5877,
+                            "sgst_rate": 9,
+                            "sgst_amount": 5877,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        },
+                        {
+                            "hsn_sac": "90318000",
+                            "taxable_value": 18400,
+                            "cgst_rate": 9,
+                            "cgst_amount": 1656,
+                            "sgst_rate": 9,
+                            "sgst_amount": 1656,
+                            "igst_rate": 0,
+                            "igst_amount": 0
+                        }
+                    ],
+                    "payment": {
+                        "amount_paid": 0,
+                        "payment_mode": "",
+                        "payment_date": "",
+                        "payment_status": "Unpaid",
+                        "balance_due": 216816
+                    },
+                    "notes": [
+                        "E. & O.E",
+                        "This is a Computer Generated Invoice"
+                    ],
+                    "signature": {
+                        "for_company": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                        "authorised_signatory": true,
+                        "digital_signature": false
+                    }
+                },
+                "extracted_text_length": 2160,
+                "pages_processed": 1,
+                "usage": {
+                    "prompt_tokens": 932,
+                    "completion_tokens": 1629,
+                    "total_tokens": 2561,
+                    "search_context_size": "low",
+                    "cost": {
+                        "input_tokens_cost": 0.002796,
+                        "output_tokens_cost": 0.024435,
+                        "request_cost": 0.006,
+                        "total_cost": 0.033231
+                    }
+                },
+                "model": "sonar-pro"
+            }
+        ]
+    },
+    "all_results": [
+        {
+            "filename": "INV_25-26_144_ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED.pdf",
+            "file_size": 100308,
+            "success": true,
+            "document_type": "tax_invoice",
+            "extracted_data": {
+                "document_info": {
+                    "document_type": "Tax Invoice",
+                    "invoice_number": "INV/25-26/144",
+                    "invoice_date": "2025-06-30",
+                    "due_date": "2025-07-30",
+                    "place_of_supply": "29-KARNATAKA",
+                    "currency": "INR",
+                    "pages": 1
+                },
+                "seller": {
+                    "name": "BOTAAT Engineers Pvt Ltd",
+                    "gstin": "29AALCB0690B1ZS",
+                    "address": {
+                        "street": "#57, 1st and 2nd floor, Pete Chennappa Industrial Area, Kamakshipalya, Magadi Road",
+                        "city": "Bangalore",
+                        "state": "KARNATAKA",
+                        "postal_code": "560079",
+                        "country": "India"
+                    },
+                    "contact": {
+                        "phone": "+91 9916088060",
+                        "email": "harish.achar@botaat.in",
+                        "website": ""
+                    },
+                    "bank_details": {
+                        "bank_name": "HDFC BANK LTD",
+                        "account_number": "50200073513608",
+                        "ifsc": "HDFC0000523",
+                        "branch": "8/24, Richmond Road, Salco Center, Bangalore – 560025. Branch Code: 0523",
+                        "account_holder_name": ""
+                    }
+                },
+                "buyer": {
+                    "name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                    "gstin": "29ABBCA6681J1Z9",
+                    "billing_address": {
+                        "street": "NO.6, 3RD FLOOR, VIDYANAGAR, KOTARI HOLDINGS, Hubballi",
+                        "city": "Dharwad",
+                        "state": "KARNATAKA",
+                        "postal_code": "580021",
+                        "country": "India"
+                    },
+                    "shipping_address": {
+                        "street": "6, Kothari Holdings, Shirur Park Main Road, Opp Sukruti Collage, Vidyanagar Hubli- Hubli",
+                        "city": "Dharwad",
+                        "state": "KARNATAKA",
+                        "postal_code": "580021",
+                        "country": "India"
+                    }
+                },
+                "consignee": {
+                    "name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                    "gstin": "29ABBCA6681J1Z9",
+                    "address": {
+                        "street": "6, Kothari Holdings, Shirur Park Main Road, Opp Sukruti Collage, Vidyanagar Hubli- Hubli",
+                        "city": "Dharwad",
+                        "state": "KARNATAKA",
+                        "postal_code": "580021",
+                        "country": "India"
+                    }
+                },
+                "order_details": {
+                    "reference_number": "ATS/25-26/PO/10",
+                    "po_number": "",
+                    "delivery_note": "",
+                    "dispatch_doc_no": "",
+                    "dispatched_through": "",
+                    "destination": "",
+                    "terms_of_delivery": "",
+                    "mode_terms_of_payment": ""
+                },
+                "line_items": [
+                    {
+                        "sl_no": 1,
+                        "description": "Camera_Front_Part_06May2025",
+                        "hsn_sac": "39269099",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 390,
+                        "amount": 390,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 2,
+                        "description": "Camera_Rear_part_06May2025",
+                        "hsn_sac": "39269099",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 104,
+                        "amount": 104,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 3,
+                        "description": "Robot_Main_Body_Front_Part_06May2025",
+                        "hsn_sac": "39269099",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 59800,
+                        "amount": 59800,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 4,
+                        "description": "Robot_Main_Body_Rear_Part_06May2025",
+                        "hsn_sac": "39269099",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 55380,
+                        "amount": 55380,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 5,
+                        "description": "Speaker_Mounting_Part_06May2025_qty-2",
+                        "hsn_sac": "39269099",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 416,
+                        "amount": 416,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    }
+                ],
+                "charges": {
+                    "shipping_charges": 800,
+                    "delivery_charges": 0,
+                    "packing_charges": 0,
+                    "insurance_charges": 0,
+                    "other_charges": 0
+                },
+                "totals": {
+                    "subtotal": 116090,
+                    "taxable_amount": 116890,
+                    "cgst_amount": 10520.1,
+                    "sgst_amount": 10520.1,
+                    "igst_amount": 0,
+                    "cess_amount": 0,
+                    "total_tax": 21040.2,
+                    "round_off": 0,
+                    "grand_total": 137930.2,
+                    "total_quantity": 5,
+                    "amount_in_words": "INR One Lakh, Thirty-Seven Thousand, Nine Hundred And Thirty Rupees And Twenty Paise Only"
+                },
+                "tax_breakup": [
+                    {
+                        "hsn_sac": "39269099",
+                        "taxable_value": 116090,
+                        "cgst_rate": 9,
+                        "cgst_amount": 10448.1,
+                        "sgst_rate": 9,
+                        "sgst_amount": 10448.1,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "9968",
+                        "taxable_value": 800,
+                        "cgst_rate": 9,
+                        "cgst_amount": 72,
+                        "sgst_rate": 9,
+                        "sgst_amount": 72,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    }
+                ],
+                "payment": {
+                    "amount_paid": 137930.2,
+                    "payment_mode": "Net Banking",
+                    "payment_date": "2025-07-04",
+                    "payment_status": "Paid",
+                    "balance_due": 0
+                },
+                "notes": [
+                    "This is a digitally signed document.",
+                    "E & O.E"
+                ],
+                "signature": {
+                    "for_company": "BOTAAT Engineers Pvt Ltd",
+                    "authorised_signatory": true,
+                    "digital_signature": true
+                }
+            },
+            "extracted_text_length": 2040,
+            "pages_processed": 1,
+            "usage": {
+                "prompt_tokens": 919,
+                "completion_tokens": 1147,
+                "total_tokens": 2066,
+                "search_context_size": "low",
+                "cost": {
+                    "input_tokens_cost": 0.002757,
+                    "output_tokens_cost": 0.017205,
+                    "request_cost": 0.006,
+                    "total_cost": 0.025962
+                }
+            },
+            "model": "sonar-pro"
+        },
+        {
+            "filename": "Sales_ATS_25-26_IN_013.pdf",
+            "file_size": 44870,
+            "success": true,
+            "document_type": "tax_invoice",
+            "extracted_data": {
+                "document_info": {
+                    "document_type": "Tax Invoice",
+                    "invoice_number": "ATS/25-26/IN/013",
+                    "invoice_date": "2025-07-24",
+                    "due_date": "",
+                    "place_of_supply": "Karnataka",
+                    "currency": "INR",
+                    "pages": 1
+                },
+                "seller": {
+                    "name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                    "gstin": "29ABBCA6681J1Z9",
+                    "address": {
+                        "street": "#3rd Floor No 6, Kothari Holdings, Shirur Park, Main Road Opp Sukruti Collage, Vidyanagar",
+                        "city": "Hubli",
+                        "state": "Karnataka",
+                        "postal_code": "580021",
+                        "country": "India"
+                    },
+                    "contact": {
+                        "phone": "7337820923",
+                        "email": "info@abhyudyayatech.com",
+                        "website": ""
+                    },
+                    "bank_details": {
+                        "bank_name": "HDFC Bank",
+                        "account_number": "50200105489112",
+                        "ifsc": "HDFC0006090",
+                        "branch": "Vidyanagar",
+                        "account_holder_name": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED"
+                    }
+                },
+                "buyer": {
+                    "name": "Accura Tequipment, Bangalore",
+                    "gstin": "29AAZFA9039Q1Z5",
+                    "billing_address": {
+                        "street": "#28/2, 2nd Floor, 2nd Main, SBM Colony, Anand Nagar",
+                        "city": "Bangalore",
+                        "state": "Karnataka",
+                        "postal_code": "",
+                        "country": "India"
+                    },
+                    "shipping_address": {
+                        "street": "#28/2, 2nd Floor, 2nd Main, SBM Colony, Anand Nagar",
+                        "city": "Bangalore",
+                        "state": "Karnataka",
+                        "postal_code": "",
+                        "country": "India"
+                    }
+                },
+                "consignee": {
+                    "name": "KLE Dr. M. S. Sheshagiri College of Engineering & Technology",
+                    "gstin": "29AACAK9702A1ZV",
+                    "address": {
+                        "street": "Udyambag",
+                        "city": "Belagavi",
+                        "state": "Karnataka",
+                        "postal_code": "590008",
+                        "country": "India"
+                    }
+                },
+                "order_details": {
+                    "reference_number": "",
+                    "po_number": "",
+                    "delivery_note": "",
+                    "dispatch_doc_no": "",
+                    "dispatched_through": "",
+                    "destination": "",
+                    "terms_of_delivery": "",
+                    "mode_terms_of_payment": ""
+                },
+                "line_items": [
+                    {
+                        "sl_no": 1,
+                        "description": "FPGA Board",
+                        "hsn_sac": "85423100",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 19000,
+                        "amount": 19000,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 2,
+                        "description": "ARM Board",
+                        "hsn_sac": "90330000",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 5000,
+                        "amount": 5000,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 3,
+                        "description": "Linux Board",
+                        "hsn_sac": "84715000",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 10960,
+                        "amount": 10960,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 4,
+                        "description": "Arduino Board",
+                        "hsn_sac": "85389000",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 410,
+                        "amount": 410,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 5,
+                        "description": "ESP Board",
+                        "hsn_sac": "85371000",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 460,
+                        "amount": 460,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 6,
+                        "description": "STM Board",
+                        "hsn_sac": "85423100",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 2000,
+                        "amount": 2000,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 7,
+                        "description": "Al Board",
+                        "hsn_sac": "76061110",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 55560,
+                        "amount": 55560,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 8,
+                        "description": "Raspberry Pi Board",
+                        "hsn_sac": "84715000",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 6652,
+                        "amount": 6652,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 9,
+                        "description": "Sensor Module with GPU unit",
+                        "hsn_sac": "85437099",
+                        "quantity": 1,
+                        "unit": "Nos",
+                        "rate_per_item": 65300,
+                        "amount": 65300,
+                        "tax_rate_percent": 18,
+                        "additional_details": []
+                    },
+                    {
+                        "sl_no": 10,
+                        "description": "Electrical and electronics spare parts",
+                        "hsn_sac": "90318000",
+                        "quantity": 5,
+                        "unit": "Nos",
+                        "rate_per_item": 3680,
+                        "amount": 18400,
+                        "tax_rate_percent": 18,
+                        "additional_details": [
+                            "Sensor Kit",
+                            "Bluetooth Low Energy Module HM-10 BLE4.0",
+                            "NRF 2.4Ghz Module",
+                            "GSM 2G/GPRS Module",
+                            "NFC Reader and Modules",
+                            "RFID Reader and Modules",
+                            "Breadboards",
+                            "GPS Module"
+                        ]
+                    }
+                ],
+                "charges": {
+                    "shipping_charges": 0,
+                    "delivery_charges": 0,
+                    "packing_charges": 0,
+                    "insurance_charges": 0,
+                    "other_charges": 0
+                },
+                "totals": {
+                    "subtotal": 183742,
+                    "taxable_amount": 183742,
+                    "cgst_amount": 16536.78,
+                    "sgst_amount": 16536.78,
+                    "igst_amount": 0,
+                    "cess_amount": 0,
+                    "total_tax": 33073.56,
+                    "round_off": 0.44,
+                    "grand_total": 216816,
+                    "total_quantity": 14,
+                    "amount_in_words": "INR Two Lakh Sixteen Thousand Eight Hundred Sixteen Only"
+                },
+                "tax_breakup": [
+                    {
+                        "hsn_sac": "85423100",
+                        "taxable_value": 21000,
+                        "cgst_rate": 9,
+                        "cgst_amount": 1890,
+                        "sgst_rate": 9,
+                        "sgst_amount": 1890,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "90330000",
+                        "taxable_value": 5000,
+                        "cgst_rate": 9,
+                        "cgst_amount": 450,
+                        "sgst_rate": 9,
+                        "sgst_amount": 450,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "84715000",
+                        "taxable_value": 17612,
+                        "cgst_rate": 9,
+                        "cgst_amount": 1585.08,
+                        "sgst_rate": 9,
+                        "sgst_amount": 1585.08,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "85389000",
+                        "taxable_value": 410,
+                        "cgst_rate": 9,
+                        "cgst_amount": 36.9,
+                        "sgst_rate": 9,
+                        "sgst_amount": 36.9,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "85371000",
+                        "taxable_value": 460,
+                        "cgst_rate": 9,
+                        "cgst_amount": 41.4,
+                        "sgst_rate": 9,
+                        "sgst_amount": 41.4,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "76061110",
+                        "taxable_value": 55560,
+                        "cgst_rate": 9,
+                        "cgst_amount": 5000.4,
+                        "sgst_rate": 9,
+                        "sgst_amount": 5000.4,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "85437099",
+                        "taxable_value": 65300,
+                        "cgst_rate": 9,
+                        "cgst_amount": 5877,
+                        "sgst_rate": 9,
+                        "sgst_amount": 5877,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    },
+                    {
+                        "hsn_sac": "90318000",
+                        "taxable_value": 18400,
+                        "cgst_rate": 9,
+                        "cgst_amount": 1656,
+                        "sgst_rate": 9,
+                        "sgst_amount": 1656,
+                        "igst_rate": 0,
+                        "igst_amount": 0
+                    }
+                ],
+                "payment": {
+                    "amount_paid": 0,
+                    "payment_mode": "",
+                    "payment_date": "",
+                    "payment_status": "Unpaid",
+                    "balance_due": 216816
+                },
+                "notes": [
+                    "E. & O.E",
+                    "This is a Computer Generated Invoice"
+                ],
+                "signature": {
+                    "for_company": "ABHYUDYAYA TECHNO SOLUTIONS PRIVATE LIMITED",
+                    "authorised_signatory": true,
+                    "digital_signature": false
+                }
+            },
+            "extracted_text_length": 2160,
+            "pages_processed": 1,
+            "usage": {
+                "prompt_tokens": 932,
+                "completion_tokens": 1629,
+                "total_tokens": 2561,
+                "search_context_size": "low",
+                "cost": {
+                    "input_tokens_cost": 0.002796,
+                    "output_tokens_cost": 0.024435,
+                    "request_cost": 0.006,
+                    "total_cost": 0.033231
+                }
+            },
+            "model": "sonar-pro"
+        }
+    ]
+}

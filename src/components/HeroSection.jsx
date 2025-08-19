@@ -5,6 +5,7 @@ import {
   LightBulbIcon,
   EyeIcon,
 } from "@heroicons/react/24/outline";
+import { Link } from "react-router-dom";
 
 export default function Hero_Section() {
   return (
@@ -26,9 +27,9 @@ export default function Hero_Section() {
             insights.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <button className="bg-gray-900 text-white px-8 py-4 text-lg font-semibold hover:bg-gray-800">
+            <Link to="/dashboard" className="bg-gray-900 text-white px-8 py-4 text-lg font-semibold hover:bg-gray-800">
               Experience AI Magic
-            </button>
+            </Link>
             <button className="border border-gray-300 text-gray-700 px-8 py-4 text-lg font-semibold hover:border-gray-400 hover:bg-gray-50 flex items-center">
               <EyeIcon className="h-5 w-5 mr-2" />
               See AI in Action

@@ -6,53 +6,54 @@ import {
   ArrowUpIcon,
   ArrowDownIcon,
 } from "@heroicons/react/24/outline";
+import { Link } from "react-router-dom";
+
+export const customers = [
+  {
+    id: 1,
+    customerName: "ANWAR FLOUR MILL TR",
+    customerLedgerName: "ANWAR FLOUR MILL TR",
+    totalReceivable: "148.71 Rupee",
+    receipts: "100.00 Rupee",
+    balance: "48.71 Rupee",
+  },
+  {
+    id: 2,
+    customerName: "Fatayer Inc",
+    customerLedgerName: "Fatayer Inc",
+    totalReceivable: "---",
+    receipts: "---",
+    balance: "---",
+  },
+  {
+    id: 3,
+    customerName: "Mandoby 360",
+    customerLedgerName: "Mandoby 360",
+    totalReceivable: "3,150.00 Rupee",
+    receipts: "600.00 Rupee",
+    balance: "2,550.00 Rupee",
+  },
+  {
+    id: 4,
+    customerName: "Proton LLC",
+    customerLedgerName: "Proton LLC",
+    totalReceivable: "---",
+    receipts: "---",
+    balance: "---",
+  },
+  {
+    id: 5,
+    customerName: "Walk-in Customer",
+    customerLedgerName: "Walk-in Customer",
+    totalReceivable: "---",
+    receipts: "---",
+    balance: "---",
+  },
+];
 
 const Customers = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-
-  const customers = [
-    {
-      id: 1,
-      customerName: "ANWAR FLOUR MILL TR",
-      customerLedgerName: "ANWAR FLOUR MILL TR",
-      totalReceivable: "148.71",
-      receipts: "100.00",
-      balance: "48.71 Dr",
-    },
-    {
-      id: 2,
-      customerName: "Fatayer Inc",
-      customerLedgerName: "Fatayer Inc",
-      totalReceivable: "---",
-      receipts: "---",
-      balance: "---",
-    },
-    {
-      id: 3,
-      customerName: "Mandoby 360",
-      customerLedgerName: "Mandoby 360",
-      totalReceivable: "3,150.00",
-      receipts: "600.00",
-      balance: "2,550.00 Dr",
-    },
-    {
-      id: 4,
-      customerName: "Proton LLC",
-      customerLedgerName: "Proton LLC",
-      totalReceivable: "---",
-      receipts: "---",
-      balance: "---",
-    },
-    {
-      id: 5,
-      customerName: "Walk-in Customer",
-      customerLedgerName: "Walk-in Customer",
-      totalReceivable: "---",
-      receipts: "---",
-      balance: "---",
-    },
-  ];
 
   const handleSort = (key) => {
     let direction = "asc";
@@ -79,9 +80,7 @@ const Customers = () => {
       <div className="bg-white px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <h1 className="text-blue-500 font-medium text-lg">
-              Customers
-            </h1>
+            <h1 className="text-blue-500 font-medium text-lg">Customers</h1>
           </div>
           <div className="bg-white px-6 py-4">
             <div className="flex items-center justify-end space-x-2">
@@ -148,9 +147,12 @@ const Customers = () => {
                     {customer.id}
                   </td>
                   <td className="py-3 px-4">
-                    <span className="text-sm text-blue-500 hover:underline cursor-pointer">
+                    <Link
+                      to={`${customer.customerName}`}
+                      className="text-sm text-blue-500 hover:underline cursor-pointer"
+                    >
                       {customer.customerName}
-                    </span>
+                    </Link>
                   </td>
                   <td className="py-3 px-4 text-sm text-gray-900">
                     {customer.customerLedgerName}
