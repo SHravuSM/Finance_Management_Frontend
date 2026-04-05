@@ -545,9 +545,8 @@
 
 // export default Statements;
 
-
 import React, { useState, useMemo } from "react";
-import { useInvoiceStore } from "../../store/invoiceStore";
+import { useInvoiceStore } from "../store/slices/invoiceStore";
 import {
   ChevronDownIcon,
   MagnifyingGlassIcon,
@@ -573,33 +572,45 @@ const Statements = () => {
   const [selectedStatement, setSelectedStatement] = useState(null);
   const [showStatementDetail, setShowStatementDetail] = useState(false);
 
-  const { getBankAccounts, getStatementsByAccount, getBankStatements, getStatementById } = useInvoiceStore();
+  const {
+    getBankAccounts,
+    getStatementsByAccount,
+    getBankStatements,
+    getStatementById,
+  } = useInvoiceStore();
 
   const bankAccounts = useMemo(() => getBankAccounts(), [getBankAccounts]);
   const allStatements = useMemo(() => getBankStatements(), [getBankStatements]);
 
   const filteredStatements = useMemo(() => {
-    let statements = selectedAccount 
+    let statements = selectedAccount
       ? getStatementsByAccount(selectedAccount.id)
       : allStatements;
 
     if (activeTab === "Ready For Posting") {
-      statements = statements.filter(s => s.status === "Ready for Posting");
+      statements = statements.filter((s) => s.status === "Ready for Posting");
     } else if (activeTab === "Not Ready For Posting") {
-      statements = statements.filter(s => s.status === "Processing Failed");
+      statements = statements.filter((s) => s.status === "Processing Failed");
     }
 
     if (searchTerm) {
-      statements = statements.filter(s => 
-        s.fileName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        s.bankName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        s.accountHolder.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        s.accountId.toLowerCase().includes(searchTerm.toLowerCase())
+      statements = statements.filter(
+        (s) =>
+          s.fileName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          s.bankName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          s.accountHolder.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          s.accountId.toLowerCase().includes(searchTerm.toLowerCase()),
       );
     }
 
     return statements;
-  }, [selectedAccount, allStatements, activeTab, searchTerm, getStatementsByAccount]);
+  }, [
+    selectedAccount,
+    allStatements,
+    activeTab,
+    searchTerm,
+    getStatementsByAccount,
+  ]);
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -618,10 +629,10 @@ const Statements = () => {
     if (!dateString) return "N/A";
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
+      return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
       });
     } catch {
       return dateString;
@@ -630,18 +641,18 @@ const Statements = () => {
 
   const formatAmount = (amount, currency = "INR") => {
     if (amount === null || amount === undefined || amount === 0) return "₹0.00";
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
       currency: currency,
-      minimumFractionDigits: 2
+      minimumFractionDigits: 2,
     }).format(amount);
   };
 
   const formatFileSize = (bytes) => {
     if (!bytes) return "0 KB";
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const sizes = ["Bytes", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(1024));
-    return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
+    return Math.round((bytes / Math.pow(1024, i)) * 100) / 100 + " " + sizes[i];
   };
 
   const viewStatementDetails = (statementId) => {
@@ -653,10 +664,20 @@ const Statements = () => {
   const StatementDetailModal = () => {
     if (!selectedStatement) return null;
 
-    const debitTransactions = selectedStatement.transactions.filter(t => t.debit_amount > 0);
-    const creditTransactions = selectedStatement.transactions.filter(t => t.credit_amount > 0);
-    const totalDebit = debitTransactions.reduce((sum, t) => sum + (t.debit_amount || 0), 0);
-    const totalCredit = creditTransactions.reduce((sum, t) => sum + (t.credit_amount || 0), 0);
+    const debitTransactions = selectedStatement.transactions.filter(
+      (t) => t.debit_amount > 0,
+    );
+    const creditTransactions = selectedStatement.transactions.filter(
+      (t) => t.credit_amount > 0,
+    );
+    const totalDebit = debitTransactions.reduce(
+      (sum, t) => sum + (t.debit_amount || 0),
+      0,
+    );
+    const totalCredit = creditTransactions.reduce(
+      (sum, t) => sum + (t.credit_amount || 0),
+      0,
+    );
 
     return (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
@@ -664,7 +685,9 @@ const Statements = () => {
           {/* Header */}
           <div className="bg-blue-600 text-white p-6 flex justify-between items-center">
             <div>
-              <h2 className="text-xl font-semibold">{selectedStatement.fileName}</h2>
+              <h2 className="text-xl font-semibold">
+                {selectedStatement.fileName}
+              </h2>
               <p className="text-blue-100 text-sm mt-1">
                 {selectedStatement.bankName} • {selectedStatement.accountId}
               </p>
@@ -684,37 +707,52 @@ const Statements = () => {
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <CalendarIcon className="w-5 h-5 text-blue-500" />
-                    <span className="text-sm font-medium text-gray-600">Statement Period</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Statement Period
+                    </span>
                   </div>
                   <p className="text-sm text-gray-900">
-                    {formatDate(selectedStatement.statementPeriod.start)} - {formatDate(selectedStatement.statementPeriod.end)}
+                    {formatDate(selectedStatement.statementPeriod.start)} -{" "}
+                    {formatDate(selectedStatement.statementPeriod.end)}
                   </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <CurrencyDollarIcon className="w-5 h-5 text-green-500" />
-                    <span className="text-sm font-medium text-gray-600">Opening Balance</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Opening Balance
+                    </span>
                   </div>
                   <p className="text-lg font-semibold text-gray-900">
-                    {formatAmount(selectedStatement.accountSummary.openingBalance, selectedStatement.currency)}
+                    {formatAmount(
+                      selectedStatement.accountSummary.openingBalance,
+                      selectedStatement.currency,
+                    )}
                   </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <CurrencyDollarIcon className="w-5 h-5 text-blue-500" />
-                    <span className="text-sm font-medium text-gray-600">Closing Balance</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Closing Balance
+                    </span>
                   </div>
                   <p className="text-lg font-semibold text-gray-900">
-                    {formatAmount(selectedStatement.accountSummary.closingBalance, selectedStatement.currency)}
+                    {formatAmount(
+                      selectedStatement.accountSummary.closingBalance,
+                      selectedStatement.currency,
+                    )}
                   </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <ClipboardDocumentListIcon className="w-5 h-5 text-purple-500" />
-                    <span className="text-sm font-medium text-gray-600">Total Transactions</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Total Transactions
+                    </span>
                   </div>
                   <p className="text-lg font-semibold text-gray-900">
                     {selectedStatement.totalTransactions}
@@ -725,34 +763,60 @@ const Statements = () => {
 
             {/* Account Details */}
             <div className="p-6 border-b">
-              <h3 className="text-lg font-semibold mb-4">Account Information</h3>
+              <h3 className="text-lg font-semibold mb-4">
+                Account Information
+              </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-sm font-medium text-gray-600">Bank Name</label>
-                    <p className="text-gray-900">{selectedStatement.bankName}</p>
+                    <label className="block text-sm font-medium text-gray-600">
+                      Bank Name
+                    </label>
+                    <p className="text-gray-900">
+                      {selectedStatement.bankName}
+                    </p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-600">Account Holder</label>
-                    <p className="text-gray-900">{selectedStatement.accountHolder}</p>
+                    <label className="block text-sm font-medium text-gray-600">
+                      Account Holder
+                    </label>
+                    <p className="text-gray-900">
+                      {selectedStatement.accountHolder}
+                    </p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-600">Account Number</label>
-                    <p className="text-gray-900 font-mono">{selectedStatement.accountId}</p>
+                    <label className="block text-sm font-medium text-gray-600">
+                      Account Number
+                    </label>
+                    <p className="text-gray-900 font-mono">
+                      {selectedStatement.accountId}
+                    </p>
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-sm font-medium text-gray-600">Currency</label>
-                    <p className="text-gray-900">{selectedStatement.currency}</p>
+                    <label className="block text-sm font-medium text-gray-600">
+                      Currency
+                    </label>
+                    <p className="text-gray-900">
+                      {selectedStatement.currency}
+                    </p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-600">GSTIN</label>
-                    <p className="text-gray-900">{selectedStatement.gstin || "N/A"}</p>
+                    <label className="block text-sm font-medium text-gray-600">
+                      GSTIN
+                    </label>
+                    <p className="text-gray-900">
+                      {selectedStatement.gstin || "N/A"}
+                    </p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-600">File Size</label>
-                    <p className="text-gray-900">{formatFileSize(selectedStatement.fileSize)}</p>
+                    <label className="block text-sm font-medium text-gray-600">
+                      File Size
+                    </label>
+                    <p className="text-gray-900">
+                      {formatFileSize(selectedStatement.fileSize)}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -760,37 +824,54 @@ const Statements = () => {
 
             {/* Transaction Summary */}
             <div className="p-6 border-b bg-gray-50">
-              <h3 className="text-lg font-semibold mb-4">Transaction Summary</h3>
+              <h3 className="text-lg font-semibold mb-4">
+                Transaction Summary
+              </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <ArrowDownIcon className="w-5 h-5 text-red-500" />
-                    <span className="text-sm font-medium text-gray-600">Total Debits</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Total Debits
+                    </span>
                   </div>
                   <p className="text-lg font-semibold text-red-600">
                     {formatAmount(totalDebit, selectedStatement.currency)}
                   </p>
-                  <p className="text-xs text-gray-500">{debitTransactions.length} transactions</p>
+                  <p className="text-xs text-gray-500">
+                    {debitTransactions.length} transactions
+                  </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <ArrowUpIcon className="w-5 h-5 text-green-500" />
-                    <span className="text-sm font-medium text-gray-600">Total Credits</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Total Credits
+                    </span>
                   </div>
                   <p className="text-lg font-semibold text-green-600">
                     {formatAmount(totalCredit, selectedStatement.currency)}
                   </p>
-                  <p className="text-xs text-gray-500">{creditTransactions.length} transactions</p>
+                  <p className="text-xs text-gray-500">
+                    {creditTransactions.length} transactions
+                  </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg border">
                   <div className="flex items-center space-x-2 mb-2">
                     <CurrencyDollarIcon className="w-5 h-5 text-blue-500" />
-                    <span className="text-sm font-medium text-gray-600">Net Change</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      Net Change
+                    </span>
                   </div>
-                  <p className={`text-lg font-semibold ${(totalCredit - totalDebit) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    {formatAmount(totalCredit - totalDebit, selectedStatement.currency)}
+                  <p
+                    className={`text-lg font-semibold ${totalCredit - totalDebit >= 0 ? "text-green-600" : "text-red-600"}`}
+                  >
+                    {formatAmount(
+                      totalCredit - totalDebit,
+                      selectedStatement.currency,
+                    )}
                   </p>
                 </div>
               </div>
@@ -798,58 +879,92 @@ const Statements = () => {
 
             {/* Transactions List */}
             <div className="p-6">
-              <h3 className="text-lg font-semibold mb-4">Transaction Details</h3>
+              <h3 className="text-lg font-semibold mb-4">
+                Transaction Details
+              </h3>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reference</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Debit</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Credit</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Balance</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Date
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Type
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Description
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Reference
+                      </th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Debit
+                      </th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Credit
+                      </th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Balance
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {selectedStatement.transactions.map((transaction, index) => (
-                      <tr key={index} className="hover:bg-gray-50">
-                        <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
-                          {formatDate(transaction.date)}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                            {transaction.type || "N/A"}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-sm text-gray-900 max-w-xs">
-                          <div className="truncate" title={transaction.description}>
-                            {transaction.description || "No description"}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 font-mono">
-                          {transaction.reference || "N/A"}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-sm text-right">
-                          {transaction.debit_amount > 0 ? (
-                            <span className="text-red-600 font-medium">
-                              {formatAmount(transaction.debit_amount, selectedStatement.currency)}
+                    {selectedStatement.transactions.map(
+                      (transaction, index) => (
+                        <tr key={index} className="hover:bg-gray-50">
+                          <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+                            {formatDate(transaction.date)}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                              {transaction.type || "N/A"}
                             </span>
-                          ) : "-"}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-sm text-right">
-                          {transaction.credit_amount > 0 ? (
-                            <span className="text-green-600 font-medium">
-                              {formatAmount(transaction.credit_amount, selectedStatement.currency)}
-                            </span>
-                          ) : "-"}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-gray-900 font-medium">
-                          {formatAmount(transaction.running_balance, selectedStatement.currency)}
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                          <td className="px-4 py-3 text-sm text-gray-900 max-w-xs">
+                            <div
+                              className="truncate"
+                              title={transaction.description}
+                            >
+                              {transaction.description || "No description"}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 font-mono">
+                            {transaction.reference || "N/A"}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap text-sm text-right">
+                            {transaction.debit_amount > 0 ? (
+                              <span className="text-red-600 font-medium">
+                                {formatAmount(
+                                  transaction.debit_amount,
+                                  selectedStatement.currency,
+                                )}
+                              </span>
+                            ) : (
+                              "-"
+                            )}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap text-sm text-right">
+                            {transaction.credit_amount > 0 ? (
+                              <span className="text-green-600 font-medium">
+                                {formatAmount(
+                                  transaction.credit_amount,
+                                  selectedStatement.currency,
+                                )}
+                              </span>
+                            ) : (
+                              "-"
+                            )}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-gray-900 font-medium">
+                            {formatAmount(
+                              transaction.running_balance,
+                              selectedStatement.currency,
+                            )}
+                          </td>
+                        </tr>
+                      ),
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -869,7 +984,9 @@ const Statements = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <ChevronLeftIcon className="w-5 h-5 text-gray-600" />
-              <h1 className="text-blue-500 font-medium text-lg">Bank Statements</h1>
+              <h1 className="text-blue-500 font-medium text-lg">
+                Bank Statements
+              </h1>
             </div>
           </div>
         </div>
@@ -883,34 +1000,50 @@ const Statements = () => {
               <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
                 <PlusIcon className="w-6 h-6 text-blue-500" />
               </div>
-              <span className="text-gray-600 text-sm font-medium">Add Bank Account</span>
+              <span className="text-gray-600 text-sm font-medium">
+                Add Bank Account
+              </span>
             </div>
 
             {/* Bank Account Cards */}
             {bankAccounts.map((account) => (
-              <div 
+              <div
                 key={account.id}
                 className={`bg-white rounded-lg border p-6 cursor-pointer transition-all hover:shadow-lg ${
-                  selectedAccount?.id === account.id ? 'border-blue-500 ring-2 ring-blue-200 shadow-md' : 'hover:border-gray-400'
+                  selectedAccount?.id === account.id
+                    ? "border-blue-500 ring-2 ring-blue-200 shadow-md"
+                    : "hover:border-gray-400"
                 }`}
-                onClick={() => setSelectedAccount(selectedAccount?.id === account.id ? null : account)}
+                onClick={() =>
+                  setSelectedAccount(
+                    selectedAccount?.id === account.id ? null : account,
+                  )
+                }
               >
                 <div className="mb-4">
-                  <h3 className="font-semibold text-gray-900 mb-2 truncate" title={account.name}>
+                  <h3
+                    className="font-semibold text-gray-900 mb-2 truncate"
+                    title={account.name}
+                  >
                     {account.name}
                   </h3>
                   <div className="space-y-2 text-sm text-gray-600">
                     <div className="flex items-center space-x-1">
                       <BuildingLibraryIcon className="w-4 h-4" />
-                      <span className="font-mono text-xs truncate">{account.accountId}</span>
+                      <span className="font-mono text-xs truncate">
+                        {account.accountId}
+                      </span>
                     </div>
                     <div className="flex items-center space-x-1">
                       <UserIcon className="w-4 h-4" />
-                      <span className="text-xs truncate">{account.accountHolder}</span>
+                      <span className="text-xs truncate">
+                        {account.accountHolder}
+                      </span>
                     </div>
                     <div className="flex justify-between items-center mt-3">
                       <span className="text-xs text-gray-500">
-                        {account.statements.length} statement{account.statements.length !== 1 ? 's' : ''}
+                        {account.statements.length} statement
+                        {account.statements.length !== 1 ? "s" : ""}
                       </span>
                       <span className="text-sm font-semibold text-blue-600">
                         {formatAmount(account.totalBalance, account.currency)}
@@ -943,7 +1076,12 @@ const Statements = () => {
                 }`}
                 onClick={() => setActiveTab("Ready For Posting")}
               >
-                Ready For Posting ({allStatements.filter(s => s.status === "Ready for Posting").length})
+                Ready For Posting (
+                {
+                  allStatements.filter((s) => s.status === "Ready for Posting")
+                    .length
+                }
+                )
               </button>
               <button
                 className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${
@@ -953,7 +1091,12 @@ const Statements = () => {
                 }`}
                 onClick={() => setActiveTab("Not Ready For Posting")}
               >
-                Not Ready For Posting ({allStatements.filter(s => s.status === "Processing Failed").length})
+                Not Ready For Posting (
+                {
+                  allStatements.filter((s) => s.status === "Processing Failed")
+                    .length
+                }
+                )
               </button>
 
               {/* Right side actions */}
@@ -985,12 +1128,14 @@ const Statements = () => {
               <div className="bg-blue-500 text-white p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-6">
-                    <span className="font-semibold">{selectedAccount.name}</span>
+                    <span className="font-semibold">
+                      {selectedAccount.name}
+                    </span>
                     <span>Account: {selectedAccount.accountId}</span>
                     <span>Type: {selectedAccount.accountType}</span>
                     <span>Currency: {selectedAccount.currency}</span>
                   </div>
-                  <button 
+                  <button
                     onClick={() => setSelectedAccount(null)}
                     className="text-white hover:text-blue-200 transition-colors text-sm"
                   >
@@ -1023,15 +1168,25 @@ const Statements = () => {
                               </span>
                               <span>Account: {statement.accountId}</span>
                               <span>
-                                Period: {formatDate(statement.statementPeriod?.start)} - {formatDate(statement.statementPeriod?.end)}
+                                Period:{" "}
+                                {formatDate(statement.statementPeriod?.start)} -{" "}
+                                {formatDate(statement.statementPeriod?.end)}
                               </span>
                             </div>
                             <div className="flex items-center space-x-4">
-                              <span>Transactions: {statement.totalTransactions}</span>
                               <span>
-                                Balance: {formatAmount(statement.accountSummary.closingBalance, statement.currency)}
+                                Transactions: {statement.totalTransactions}
                               </span>
-                              <span>Size: {formatFileSize(statement.fileSize)}</span>
+                              <span>
+                                Balance:{" "}
+                                {formatAmount(
+                                  statement.accountSummary.closingBalance,
+                                  statement.currency,
+                                )}
+                              </span>
+                              <span>
+                                Size: {formatFileSize(statement.fileSize)}
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -1043,7 +1198,7 @@ const Statements = () => {
                           {statement.status}
                         </span>
                         <div className="flex items-center space-x-2">
-                          <button 
+                          <button
                             onClick={() => viewStatementDetails(statement.id)}
                             className="p-2 hover:bg-blue-100 rounded-full transition-colors"
                             title="View Details"
@@ -1061,12 +1216,18 @@ const Statements = () => {
               ) : (
                 <div className="text-center py-12 text-gray-500">
                   <DocumentIcon className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-                  <p className="text-lg font-medium">No bank statements found</p>
+                  <p className="text-lg font-medium">
+                    No bank statements found
+                  </p>
                   {searchTerm && (
-                    <p className="text-sm mt-2">Try adjusting your search terms</p>
+                    <p className="text-sm mt-2">
+                      Try adjusting your search terms
+                    </p>
                   )}
                   {!allStatements.length && (
-                    <p className="text-sm mt-2">Upload bank statements to get started</p>
+                    <p className="text-sm mt-2">
+                      Upload bank statements to get started
+                    </p>
                   )}
                 </div>
               )}

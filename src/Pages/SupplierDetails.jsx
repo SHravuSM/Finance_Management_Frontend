@@ -359,10 +359,9 @@
 
 // export default SupplierDetails;
 
-
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { useInvoiceStore } from "../../store/invoiceStore"; // Adjust path as needed
+import { useInvoiceStore } from "../store/slices/invoiceStore"; // Adjust path as needed
 import {
   UserCircleIcon,
   EnvelopeIcon,
@@ -391,9 +390,9 @@ const SupplierDetails = () => {
   }
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
     }).format(amount);
   };
 
@@ -427,39 +426,44 @@ const SupplierDetails = () => {
         <div className="bg-gray-100 p-4 rounded text-center">
           <p className="text-xs sm:text-sm text-gray-500">Balance</p>
           <p className="text-base sm:text-lg font-semibold text-yellow-600">
-            {supplier.balance > 0 
-              ? `${formatCurrency(supplier.balance)} Cr` 
-              : supplier.balance < 0 
-              ? `${formatCurrency(Math.abs(supplier.balance))} Dr`
-              : "---"}
+            {supplier.balance > 0
+              ? `${formatCurrency(supplier.balance)} Cr`
+              : supplier.balance < 0
+                ? `${formatCurrency(Math.abs(supplier.balance))} Dr`
+                : "---"}
           </p>
         </div>
       </div>
 
       {/* Contact & Address Info */}
       <div className="flex-1 bg-white p-4 sm:p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-gray-800 mb-4">Contact Information</h2>
-        
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">
+          Contact Information
+        </h2>
+
         {supplier.contact?.email && (
           <div className="flex items-center gap-2 text-sm sm:text-base">
             <EnvelopeIcon className="h-5 w-5 text-blue-500" />
             <span>{supplier.contact.email}</span>
           </div>
         )}
-        
+
         {supplier.contact?.phone && (
           <div className="flex items-center gap-2 text-sm sm:text-base">
             <PhoneIcon className="h-5 w-5 text-green-500" />
             <span>{supplier.contact.phone}</span>
           </div>
         )}
-        
+
         {supplier.address && (
           <div className="flex items-start gap-2 text-sm sm:text-base">
             <MapPinIcon className="h-5 w-5 text-red-500 flex-shrink-0 mt-1" />
             <div>
               <p>{supplier.address.street}</p>
-              <p>{supplier.address.city}, {supplier.address.state} {supplier.address.postal_code}</p>
+              <p>
+                {supplier.address.city}, {supplier.address.state}{" "}
+                {supplier.address.postal_code}
+              </p>
             </div>
           </div>
         )}
@@ -467,16 +471,27 @@ const SupplierDetails = () => {
         {/* Bank Details */}
         {supplier.bankDetails && (
           <div className="mt-6">
-            <h3 className="text-md font-semibold text-gray-800 mb-3">Bank Details</h3>
+            <h3 className="text-md font-semibold text-gray-800 mb-3">
+              Bank Details
+            </h3>
             <div className="bg-gray-50 p-4 rounded">
               <div className="flex items-start gap-2 text-sm">
                 <CreditCardIcon className="h-5 w-5 text-purple-500 flex-shrink-0 mt-1" />
                 <div>
-                  <p><strong>Bank:</strong> {supplier.bankDetails.bank_name}</p>
-                  <p><strong>Account:</strong> {supplier.bankDetails.account_number}</p>
-                  <p><strong>IFSC:</strong> {supplier.bankDetails.ifsc}</p>
+                  <p>
+                    <strong>Bank:</strong> {supplier.bankDetails.bank_name}
+                  </p>
+                  <p>
+                    <strong>Account:</strong>{" "}
+                    {supplier.bankDetails.account_number}
+                  </p>
+                  <p>
+                    <strong>IFSC:</strong> {supplier.bankDetails.ifsc}
+                  </p>
                   {supplier.bankDetails.branch && (
-                    <p><strong>Branch:</strong> {supplier.bankDetails.branch}</p>
+                    <p>
+                      <strong>Branch:</strong> {supplier.bankDetails.branch}
+                    </p>
                   )}
                 </div>
               </div>

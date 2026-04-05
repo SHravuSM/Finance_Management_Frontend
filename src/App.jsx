@@ -1,24 +1,24 @@
 import { Route, Routes } from "react-router-dom";
-import Landing_Page from "./components/Landing_Page";
-import LoginForm from "./components/LoginForm";
-import SignupForm from "./components/SignupForm ";
-import Dashboard from "./Pages/Dashboard";
-import ClientDashboard from "./Pages/components/ClientDashboard";
-import Transactions from "./Pages/components/Transactions";
-import Customers from "./Pages/components/Customers";
-import Suppliers from "./Pages/components/Suppliers";
-import Statements from "./Pages/components/Statements";
-import Company from "./Pages/components/Company";
-import Documents from "./Pages/components/Documents";
-import SupplierDetails from "./Pages/components/SupplierDetails";
-import CustomerDetails from "./Pages/components/CustomerDetails";
+import LandingPage from "./components/ui/LandingPage";
+import LoginForm from "./components/ui/LoginForm";
+import SignupForm from "./components/ui/SignupForm ";
+import Dashboard from "./pages/Dashboard";
+import ClientDashboard from "./pages/ClientDashboard";
+import Transactions from "./pages/Transactions";
+import Customers from "./pages/Customers";
+import Company from "./pages/Company";
+import SupplierDetails from "./Pages/SupplierDetails";
+import Suppliers from "./Pages/Suppliers";
+import CustomerDetails from "./Pages/CustomerDetails";
+import Statements from "./Pages/Statements";
+import Documents from "./Pages/Documents";
 
 export default function App() {
   return (
     <div>
       <Routes>
-        {/* <Route path="/" element={<Landing_Page />} /> */}
-        <Route path="/" element={<Dashboard />}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/dashboard" element={<Dashboard />}>
           <Route index element={<ClientDashboard />} />
           <Route path="transactions" element={<Transactions />} />
           <Route path="customers" element={<Customers />} />

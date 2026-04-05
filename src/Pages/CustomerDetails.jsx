@@ -94,7 +94,6 @@
 
 // export default CustomerDetails;
 
-
 // import { useParams, Link } from "react-router-dom";
 // import { useState, useEffect } from "react";
 // import { customers } from "./Customers";
@@ -188,8 +187,6 @@
 
 // export default CustomerDetails;
 
-
-
 // import { useParams, Link } from "react-router-dom";
 // import { useState, useEffect } from "react";
 // import { customers } from "./Customers";
@@ -281,10 +278,8 @@
 
 // export default CustomerDetails;
 
-
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { customers } from "./Customers";
 import {
   UserCircleIcon,
   EnvelopeIcon,
@@ -315,7 +310,9 @@ const CustomerDetails = () => {
       <div className="bg-green-600 min-h-[120px] flex flex-col sm:flex-row sm:items-end px-4 sm:px-6 py-6 sm:pb-6">
         <UserCircleIcon className="h-20 w-20 sm:h-24 sm:w-24 text-white bg-green-500 rounded-full p-1 border-4 border-white shadow-lg" />
         <div className="sm:ml-4 mt-4 sm:mt-0 text-white">
-          <h1 className="text-2xl sm:text-3xl font-bold">{customer.customerName}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">
+            {customer.customerName}
+          </h1>
           <p className="text-sm opacity-90">{customer.customerLedgerName}</p>
         </div>
       </div>

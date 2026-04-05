@@ -13,7 +13,7 @@ import Hero_Section from "./HeroSection";
 import Footer from "./Footer";
 import SignupForm from "./SignupForm ";
 
-const Landing_Page = () => {
+const LandingPage = () => {
 
   const aiFeatures = [
     {
@@ -353,4 +353,4 @@ const Landing_Page = () => {
   );
 };
 
-export default Landing_Page;
+export default LandingPage;

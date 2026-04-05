@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-4">
-              <span className="text-xl font-bold">Finance Manager</span>
+              <span className="text-xl font-bold">Artha Setu</span>
             </div>
             <p className="text-gray-400 leading-relaxed">
               Pioneering the future of personal finance with advanced artificial

@@ -12,7 +12,7 @@ export default function NavBar() {
           <div className="flex items-center">
             <div className="flex-shrink-0 flex items-center">
               <span className="ml-2 text-xl font-semibold text-gray-900">
-                Finance Manager
+                Artha Setu
               </span>
             </div>
           </div>

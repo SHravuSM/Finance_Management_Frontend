@@ -247,6 +247,7 @@ import {
   Banknote,
   Compass,
   LogOut,
+  StepBack,
 } from "lucide-react";
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
@@ -306,11 +307,13 @@ export default function Sidebar() {
       `}
     >
       {/* Header */}
-      <div className={`h-[61px] flex items-center justify-between px-4 ${isCollapsed && 'border-b'} border-black`}>
+      <div
+        className={`h-[61px] flex items-center justify-between px-4 ${isCollapsed && "border-b"} border-black`}
+      >
         {!isCollapsed && (
           <div className="flex items-center space-x-3">
-            <h1 className="text-gray-900 font-semibold text-lg">
-              Finance Manager
+            <h1 className="text-gray-900 pl-4 font-semibold text-2xl">
+              Artha Setu
             </h1>
           </div>
         )}
@@ -319,7 +322,7 @@ export default function Sidebar() {
           onClick={() => setIsCollapsed(!isCollapsed)}
           className="p-2 rounded-lg hover:bg-blue-200 transition-colors text-gray-600"
         >
-          {isCollapsed ? <Menu size={18} /> : <X size={18} />}
+          {isCollapsed ? <Menu size={18} /> : <StepBack size={18} />}
         </button>
       </div>
 
@@ -366,7 +369,8 @@ export default function Sidebar() {
 
       {/* Logout */}
       <div className="p-2 border-t border-gray-200">
-        <button
+        <NavLink
+          to="/"
           className={`
             w-full flex items-center justify-center rounded-lg cursor-pointer
             transition-all duration-200 text-red-600 hover:bg-red-50
@@ -375,7 +379,7 @@ export default function Sidebar() {
         >
           <LogOut size={20} className={!isCollapsed ? "mr-3" : ""} />
           {!isCollapsed && <span className="font-medium text-lg">Logout</span>}
-        </button>
+        </NavLink>
       </div>
     </div>
   );

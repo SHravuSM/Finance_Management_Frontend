@@ -1288,7 +1288,6 @@
 //   );
 // }
 
-
 // import React, { useState } from "react";
 // import {
 //   Search,
@@ -1313,7 +1312,7 @@
 //   const [activeTab, setActiveTab] = useState("All (40)");
 //   const [searchTerm, setSearchTerm] = useState("");
 //   const [currentPage, setCurrentPage] = useState(1);
-  
+
 //   // Modal state
 //   const [isVerificationModalOpen, setIsVerificationModalOpen] = useState(false);
 //   const [currentDocumentForVerification, setCurrentDocumentForVerification] = useState(null);
@@ -1389,12 +1388,12 @@
 //   const handleDocumentVerification = (apiResults, files) => {
 //     // Store the API results and open modal for first document
 //     setPendingApiResults({ apiResults, files });
-    
+
 //     // Get first document to verify
 //     const firstDocType = Object.keys(apiResults.segregated_results)[0];
 //     const firstDoc = apiResults.segregated_results[firstDocType];
 //     const firstFile = files; // Assuming files array corresponds to documents
-    
+
 //     setCurrentDocumentForVerification({
 //       ...firstDoc,
 //       file: firstFile,
@@ -1402,7 +1401,7 @@
 //       documentType: firstDocType,
 //       totalDocuments: Object.values(apiResults.segregated_results).flat().length
 //     });
-    
+
 //     setIsVerificationModalOpen(true);
 //   };
 
@@ -1410,7 +1409,7 @@
 //     // Update the document in pending results
 //     const { apiResults, files } = pendingApiResults;
 //     const { documentType, documentIndex } = currentDocumentForVerification;
-    
+
 //     // Update the document with verified data
 //     apiResults.segregated_results[documentType][documentIndex] = {
 //       ...verifiedDocument,
@@ -1420,14 +1419,14 @@
 //     // Check if there are more documents to verify
 //     const allDocs = Object.values(apiResults.segregated_results).flat();
 //     const nextIndex = currentDocumentForVerification.documentIndex + 1;
-    
+
 //     if (nextIndex < allDocs.length) {
 //       // Find next document
 //       let currentCount = 0;
 //       let nextDoc = null;
 //       let nextDocType = null;
 //       let nextDocIndex = 0;
-      
+
 //       for (const [docType, docs] of Object.entries(apiResults.segregated_results)) {
 //         for (let i = 0; i < docs.length; i++) {
 //           if (currentCount === nextIndex) {
@@ -1440,7 +1439,7 @@
 //         }
 //         if (nextDoc) break;
 //       }
-      
+
 //       setCurrentDocumentForVerification({
 //         ...nextDoc,
 //         file: files[nextIndex] || files[0], // Fallback to first file if index mismatch
@@ -1717,7 +1716,6 @@
 //   );
 // }
 
-
 // import React, { useState } from "react";
 // import {
 //   Search,
@@ -1742,7 +1740,7 @@
 //   const [activeTab, setActiveTab] = useState("All (40)");
 //   const [searchTerm, setSearchTerm] = useState("");
 //   const [currentPage, setCurrentPage] = useState(1);
-  
+
 //   // Modal state
 //   const [isVerificationModalOpen, setIsVerificationModalOpen] = useState(false);
 //   const [currentDocumentForVerification, setCurrentDocumentForVerification] = useState(null);
@@ -1817,10 +1815,10 @@
 //   // Modal handlers - UPDATED VERSION
 //   const handleDocumentVerification = (apiResults, files) => {
 //     console.log("API Results received:", apiResults); // Debug log
-    
+
 //     // Store the API results and open modal for first document
 //     setPendingApiResults({ apiResults, files });
-    
+
 //     // Check if we have segregated_results
 //     if (!apiResults.segregated_results || Object.keys(apiResults.segregated_results).length === 0) {
 //       console.warn("No segregated_results found in API response");
@@ -1828,23 +1826,23 @@
 //       processUploadResults(apiResults);
 //       return;
 //     }
-    
+
 //     // Get first document to verify
 //     const docTypes = Object.keys(apiResults.segregated_results);
 //     const firstDocType = docTypes[0];
 //     const firstDocArray = apiResults.segregated_results[firstDocType];
-    
+
 //     if (!firstDocArray || firstDocArray.length === 0) {
 //       console.warn("No documents found in first document type");
 //       processUploadResults(apiResults);
 //       return;
 //     }
-    
+
 //     const firstDoc = firstDocArray[0];
 //     const firstFile = files; // Assuming files array corresponds to documents
-    
+
 //     console.log("Opening modal for document:", firstDoc); // Debug log
-    
+
 //     setCurrentDocumentForVerification({
 //       ...firstDoc,
 //       file: firstFile,
@@ -1852,17 +1850,17 @@
 //       documentType: firstDocType,
 //       totalDocuments: Object.values(apiResults.segregated_results).flat().length
 //     });
-    
+
 //     setIsVerificationModalOpen(true);
 //   };
 
 //   const handleVerificationConfirm = (verifiedDocument) => {
 //     console.log("Confirming document:", verifiedDocument); // Debug log
-    
+
 //     // Update the document in pending results
 //     const { apiResults, files } = pendingApiResults;
 //     const { documentType, documentIndex } = currentDocumentForVerification;
-    
+
 //     // Update the document with verified data
 //     if (apiResults.segregated_results[documentType] && apiResults.segregated_results[documentType][documentIndex]) {
 //       apiResults.segregated_results[documentType][documentIndex] = {
@@ -1874,14 +1872,14 @@
 //     // Check if there are more documents to verify
 //     const allDocs = Object.values(apiResults.segregated_results).flat();
 //     const nextIndex = currentDocumentForVerification.documentIndex + 1;
-    
+
 //     if (nextIndex < allDocs.length) {
 //       // Find next document
 //       let currentCount = 0;
 //       let nextDoc = null;
 //       let nextDocType = null;
 //       let nextDocIndex = 0;
-      
+
 //       for (const [docType, docs] of Object.entries(apiResults.segregated_results)) {
 //         for (let i = 0; i < docs.length; i++) {
 //           if (currentCount === nextIndex) {
@@ -1894,7 +1892,7 @@
 //         }
 //         if (nextDoc) break;
 //       }
-      
+
 //       if (nextDoc) {
 //         console.log("Moving to next document:", nextDoc); // Debug log
 //         setCurrentDocumentForVerification({
@@ -2212,7 +2210,6 @@
 //   );
 // }
 
-
 import React, { useState } from "react";
 import {
   Search,
@@ -2228,19 +2225,20 @@ import {
   IndianRupeeIcon,
   ReceiptIndianRupeeIcon,
 } from "lucide-react";
-import UploadCard from "./UploadCard";
-import DocumentVerificationModal from "./DocumentVerificationModal";
+import UploadCard from "../components/UploadCard";
+import DocumentVerificationModal from "../components/DocumentVerificationModal";
 import { DocumentIcon } from "@heroicons/react/24/outline";
-import { useInvoiceStore } from "../../store/invoiceStore";
+import { useInvoiceStore } from "../store/slices/invoiceStore";
 
 export default function ClientDashboard() {
   const [activeTab, setActiveTab] = useState("All (40)");
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  
+
   // Modal state
   const [isVerificationModalOpen, setIsVerificationModalOpen] = useState(false);
-  const [currentDocumentForVerification, setCurrentDocumentForVerification] = useState(null);
+  const [currentDocumentForVerification, setCurrentDocumentForVerification] =
+    useState(null);
   const [pendingApiResults, setPendingApiResults] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -2314,36 +2312,41 @@ export default function ClientDashboard() {
   const handleDocumentVerification = (apiResults, files) => {
     console.log("API Results received:", apiResults);
     console.log("Files received:", files);
-    
+
     setPendingApiResults({ apiResults, files });
-    
-    if (!apiResults.segregated_results || Object.keys(apiResults.segregated_results).length === 0) {
+
+    if (
+      !apiResults.segregated_results ||
+      Object.keys(apiResults.segregated_results).length === 0
+    ) {
       console.warn("No segregated_results found in API response");
       processUploadResults(apiResults);
       return;
     }
-    
+
     const docTypes = Object.keys(apiResults.segregated_results);
     const firstDocType = docTypes[0];
     const firstDocArray = apiResults.segregated_results[firstDocType];
-    
+
     if (!firstDocArray || firstDocArray.length === 0) {
       console.warn("No documents found in first document type");
       processUploadResults(apiResults);
       return;
     }
-    
+
     const firstDoc = firstDocArray[0];
-    
+
     // Validate and get the corresponding file
     let validFile = null;
     if (files && files.length > 0) {
       // Try to match file by filename or use first file
-      validFile = files.find(file => 
-        file.name === firstDoc.filename || 
-        file.name.includes(firstDoc.filename?.split('.')[0])
-      ) || files;
-      
+      validFile =
+        files.find(
+          (file) =>
+            file.name === firstDoc.filename ||
+            file.name.includes(firstDoc.filename?.split(".")[0]),
+        ) || files;
+
       if (validFile instanceof File) {
         console.log("Valid file found:", validFile.name, validFile.type);
       } else {
@@ -2351,48 +2354,54 @@ export default function ClientDashboard() {
         validFile = null;
       }
     }
-    
+
     console.log("Opening modal for document:", firstDoc);
-    
+
     setCurrentDocumentForVerification({
       ...firstDoc,
       file: validFile,
       documentIndex: 0,
       documentType: firstDocType,
-      totalDocuments: Object.values(apiResults.segregated_results).flat().length
+      totalDocuments: Object.values(apiResults.segregated_results).flat()
+        .length,
     });
-    
+
     setIsVerificationModalOpen(true);
   };
 
   const handleVerificationConfirm = async (verifiedDocument) => {
     console.log("Confirming document:", verifiedDocument);
     setIsProcessing(true);
-    
+
     try {
       const { apiResults, files } = pendingApiResults;
       const { documentType, documentIndex } = currentDocumentForVerification;
-      
+
       // Update the document with verified data
-      if (apiResults.segregated_results[documentType] && apiResults.segregated_results[documentType][documentIndex]) {
+      if (
+        apiResults.segregated_results[documentType] &&
+        apiResults.segregated_results[documentType][documentIndex]
+      ) {
         apiResults.segregated_results[documentType][documentIndex] = {
           ...verifiedDocument,
-          file: undefined // Remove file reference for storage
+          file: undefined, // Remove file reference for storage
         };
       }
 
       // Check if there are more documents to verify
       const allDocs = Object.values(apiResults.segregated_results).flat();
       const nextIndex = currentDocumentForVerification.documentIndex + 1;
-      
+
       if (nextIndex < allDocs.length) {
         // Find next document
         let currentCount = 0;
         let nextDoc = null;
         let nextDocType = null;
         let nextDocIndex = 0;
-        
-        for (const [docType, docs] of Object.entries(apiResults.segregated_results)) {
+
+        for (const [docType, docs] of Object.entries(
+          apiResults.segregated_results,
+        )) {
           for (let i = 0; i < docs.length; i++) {
             if (currentCount === nextIndex) {
               nextDoc = docs[i];
@@ -2404,27 +2413,29 @@ export default function ClientDashboard() {
           }
           if (nextDoc) break;
         }
-        
+
         if (nextDoc) {
           console.log("Moving to next document:", nextDoc);
-          
+
           // Find corresponding file
           let validFile = null;
           if (files && files.length > nextIndex) {
             validFile = files[nextIndex];
           } else if (files && files.length > 0) {
-            validFile = files.find(file => 
-              file.name === nextDoc.filename || 
-              file.name.includes(nextDoc.filename?.split('.')[0])
-            ) || files;
+            validFile =
+              files.find(
+                (file) =>
+                  file.name === nextDoc.filename ||
+                  file.name.includes(nextDoc.filename?.split(".")[0]),
+              ) || files;
           }
-          
+
           setCurrentDocumentForVerification({
             ...nextDoc,
             file: validFile instanceof File ? validFile : null,
             documentIndex: nextIndex,
             documentType: nextDocType,
-            totalDocuments: allDocs.length
+            totalDocuments: allDocs.length,
           });
         } else {
           // No more documents, finish processing
@@ -2732,14 +2743,19 @@ export default function ClientDashboard() {
       <div className="fixed bottom-4 right-4 bg-white p-4 rounded-lg shadow-lg border text-xs max-w-sm z-30">
         <h4 className="font-bold mb-2">Debug Info:</h4>
         <p>Modal Open: {isVerificationModalOpen.toString()}</p>
-        <p>Current Doc: {currentDocumentForVerification ? 'Present' : 'Null'}</p>
-        <p>Pending Results: {pendingApiResults ? 'Present' : 'Null'}</p>
+        <p>
+          Current Doc: {currentDocumentForVerification ? "Present" : "Null"}
+        </p>
+        <p>Pending Results: {pendingApiResults ? "Present" : "Null"}</p>
         <p>Processing: {isProcessing.toString()}</p>
         {currentDocumentForVerification && (
           <div className="mt-2">
             <p>Filename: {currentDocumentForVerification.filename}</p>
             <p>Type: {currentDocumentForVerification.document_type}</p>
-            <p>Index: {currentDocumentForVerification.documentIndex + 1}/{currentDocumentForVerification.totalDocuments}</p>
+            <p>
+              Index: {currentDocumentForVerification.documentIndex + 1}/
+              {currentDocumentForVerification.totalDocuments}
+            </p>
           </div>
         )}
       </div>

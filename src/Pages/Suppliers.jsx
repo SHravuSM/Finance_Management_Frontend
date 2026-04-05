@@ -209,7 +209,6 @@
 
 // export default Suppliers;
 
-
 import React, { useState, useMemo } from "react";
 import {
   ChevronDownIcon,
@@ -220,7 +219,7 @@ import {
   ChevronRightIcon,
 } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
-import { useInvoiceStore } from "../../store/invoiceStore"; // Adjust path as needed
+import { useInvoiceStore } from "../store/slices/invoiceStore"; // Adjust path as needed
 
 const Suppliers = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -232,9 +231,12 @@ const Suppliers = () => {
 
   // Filter suppliers based on search term
   const filteredSuppliers = useMemo(() => {
-    return suppliers.filter((supplier) =>
-      supplier.supplierName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      supplier.gstin?.toLowerCase().includes(searchTerm.toLowerCase())
+    return suppliers.filter(
+      (supplier) =>
+        supplier.supplierName
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        supplier.gstin?.toLowerCase().includes(searchTerm.toLowerCase()),
     );
   }, [suppliers, searchTerm]);
 
@@ -274,13 +276,11 @@ const Suppliers = () => {
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
     }).format(amount);
   };
-
-  
 
   return (
     <div className="bg-white min-h-screen">
@@ -374,14 +374,16 @@ const Suppliers = () => {
                       {formatCurrency(supplier.totalPayable)}
                     </td>
                     <td className="py-3 px-4 text-sm text-gray-900 text-right">
-                      {supplier.paid > 0 ? formatCurrency(supplier.paid) : "---"}
+                      {supplier.paid > 0
+                        ? formatCurrency(supplier.paid)
+                        : "---"}
                     </td>
                     <td className="py-3 px-4 text-sm text-gray-900 text-right">
-                      {supplier.balance > 0 
-                        ? `${formatCurrency(supplier.balance)} Cr` 
-                        : supplier.balance < 0 
-                        ? `${formatCurrency(Math.abs(supplier.balance))} Dr`
-                        : "---"}
+                      {supplier.balance > 0
+                        ? `${formatCurrency(supplier.balance)} Cr`
+                        : supplier.balance < 0
+                          ? `${formatCurrency(Math.abs(supplier.balance))} Dr`
+                          : "---"}
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center space-x-1">
